@@ -3,4 +3,4 @@
 # Copyright (c) 2026 LanDen Labs - Dennis Lang
 # https://landenlabs.com
 # ----------------------------------------------------------------------
-__version__ = "1.0.0"
+__version__ = "6.07.20"

@@ -1,8 +1,8 @@
 <table border="0">
   <tr>
     <td>
-      <!-- VERSION -->v1.0.0<br>
-      <!-- DATE -->29-Jul-2026<br>
+      <!-- VERSION -->v6.07.20<br>
+      <!-- DATE -->30-Jul-2026<br>
       macOS &nbsp;|&nbsp; Windows &nbsp;|&nbsp; Linux<br>
       <a href="https://landenlabs.com">Home</a>
     </td>
@@ -169,7 +169,7 @@ Windows), run from the repo root:
 ```
 
 This updates `VERSION`, `version.py` (`__version__`), and the `<!-- VERSION
--->`/`<!-- DATE -->` markers above, then commits, tags, and pushes -- the
+-->v6.07.20<!-- DATE -->30-Jul-2026
 pushed `vX.Y.Z` tag triggers the release build above. The in-app "Built"
 date (About dialog) is derived from `version.py`'s file timestamp, so it
 tracks the last version bump.
