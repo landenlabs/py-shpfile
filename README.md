@@ -142,8 +142,7 @@ qt-shpfile/
 ├── geo_loader.py                  # lon/lat <-> scene-coordinate projection, border loading
 ├── shp_loader.py                  # .shp/.dbf reading (pyshp), .prj coordinate-system check
 ├── data/world_borders_110m.geojson  # World-map background (Natural Earth 1:110m)
-├── version.py                    # Version string (__version__)
-├── VERSION                        # Bare X.Y.Z, mirrors version.py
+├── VERSION                        # Bare X.Y.Z, mirrors the VERSION literal in main_window.py
 ├── set-version.bash              # Bump version, commit, tag, push (macOS/Linux)
 ├── set-version.ps1               # Bump version, commit, tag, push (Windows)
 ├── icon.png                      # App icon: title bar, Dock/taskbar, About dialog, README
@@ -168,11 +167,10 @@ Windows), run from the repo root:
 ./set-version.bash -version 1.0.1 -message "Fix polygon hole winding for MultiPolygon Z"
 ```
 
-This updates `VERSION`, `version.py` (`__version__`), and the `<!-- VERSION
--->v6.07.20<!-- DATE -->30-Jul-2026
-pushed `vX.Y.Z` tag triggers the release build above. The in-app "Built"
-date (About dialog) is derived from `version.py`'s file timestamp, so it
-tracks the last version bump.
+This updates `VERSION`, the `VERSION` literal hardcoded in `main_window.py`, and the
+version/date markers at the top of this README that feed the release build above.
+The in-app "Built" date (About dialog) is derived from `main_window.py`'s own file
+timestamp, so it tracks the last version bump.
 
 ---
 

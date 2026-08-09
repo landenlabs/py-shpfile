@@ -22,10 +22,10 @@ from PyQt6.QtWidgets import (
 import geo_loader
 import shp_loader
 from map_view import MapView
-from version import __version__
+VERSION = "v6.07.20"
 
 APP_NAME = "Shapefile Viewer"
-WINDOW_TITLE = f"{APP_NAME} - v{__version__} - LanDen Labs 2026"
+WINDOW_TITLE = f"{APP_NAME} - {VERSION} - LanDen Labs 2026"
 CURSOR_LABEL_PLACEHOLDER = "Lat: —  Lng: —"
 FEATURE_ROLE = Qt.ItemDataRole.UserRole
 
@@ -274,9 +274,9 @@ class MainWindow(QMainWindow):
 
 
 def _build_date():
-    """Release/build date, derived from version.py's mtime -- set-version.bash
-    rewrites version.py on every release, so this tracks the last publish."""
-    target = Path(__file__).parent / "version.py"
+    """Release/build date, derived from this file's mtime -- set-version.bash
+    rewrites the VERSION line on every release, so this tracks the last publish."""
+    target = Path(__file__)
     try:
         return datetime.fromtimestamp(target.stat().st_mtime).strftime("%Y-%m-%d")
     except OSError:
@@ -352,7 +352,7 @@ class AboutDialog(QDialog):
         root.addLayout(header)
 
         desc = QLabel(
-            f"v{__version__}  —  Draws ESRI shapefile (.shp/.dbf) geometry "
+            f"{VERSION}  —  Draws ESRI shapefile (.shp/.dbf) geometry "
             "over a world map background, with an attribute table for "
             "each feature's .dbf fields."
         )
